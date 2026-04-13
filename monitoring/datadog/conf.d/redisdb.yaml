@@ -1,0 +1,14 @@
+# Datadog Redis integration
+# https://docs.datadoghq.com/integrations/redisdb/
+
+init_config:
+
+instances:
+  - host: redis
+    port: 6379
+    # password: ENC[datadog_secret,data/redis_password]  # uncomment if AUTH is enabled
+    collect_client_metrics: true
+    tags:
+      - service:haiku-cache
+      - env:production
+      - db:redis

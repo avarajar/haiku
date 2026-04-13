@@ -1,0 +1,35 @@
+# Development overrides — applied automatically by docker compose when present.
+# Enables hot reload via volume mounts and sets DEBUG=true.
+services:
+  frontend:
+    build:
+      target: build
+    # In dev, run the Vite dev server instead of nginx
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "3000"]
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - VITE_API_URL=http://localhost:8000
+
+  backend:
+    build:
+      target: final
+    # Run Django dev server instead of gunicorn
+    command: ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+    volumes:
+      - ./backend:/app
+    environment:
+      - DEBUG=true
+      - DJANGO_SETTINGS_MODULE=haiku_project.settings
+
+  db:
+    ports:
+      - "5432:5432"
+
+  redis:
+    ports:
+      - "6379:6379"

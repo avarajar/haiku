@@ -1,0 +1,28 @@
+## Datadog Agent Configuration for haiku
+
+api_key: "${DD_API_KEY}"
+site: datadoghq.com
+
+# APM / Tracing
+apm_config:
+  enabled: true
+  apm_non_local_traffic: true
+
+# DogStatsD
+dogstatsd_config:
+  bind_host: "0.0.0.0"
+
+# Log collection
+logs_enabled: true
+logs_config:
+  container_collect_all: true
+
+# Process monitoring
+process_config:
+  enabled: true
+
+# Tags
+tags:
+  - "env:${DD_ENV}"
+  - "service:haiku"
+  - "version:${DD_VERSION}"

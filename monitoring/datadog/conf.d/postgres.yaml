@@ -1,0 +1,20 @@
+# Datadog PostgreSQL integration
+# https://docs.datadoghq.com/integrations/postgres/
+
+init_config:
+
+instances:
+  - host: db
+    port: 5432
+    username: datadog
+    password: ENC[datadog_secret,data/postgres_datadog_password]
+    dbname: haiku
+    # Collect per-statement metrics (requires pg_stat_statements extension).
+    collect_activity_metrics: true
+    collect_count_metrics: true
+    collect_database_size_metrics: true
+    collect_default_database: true
+    tags:
+      - service:haiku-db
+      - env:production
+      - db:postgresql
